@@ -1,0 +1,45 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Supplier Integration API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/wp-json/supplier-integration/v1/sync/run": {
+      "post": {
+        "summary": "Trigger catalog sync",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "provider",
+            "schema": {"type": "string", "enum": ["all", "inovapin", "lotus"]},
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sync accepted"
+          }
+        }
+      }
+    },
+    "/wp-json/supplier-integration/v1/inovapin/order-callback": {
+      "post": {
+        "summary": "Receive Inovapin order delivery",
+        "responses": {
+          "200": {"description": "Callback processed"},
+          "403": {"description": "Invalid API key"}
+        }
+      }
+    },
+    "/wp-json/supplier-integration/v1/inovapin/product-update": {
+      "post": {
+        "summary": "Receive product update webhook",
+        "responses": {
+          "200": {"description": "Update received"},
+          "403": {"description": "Invalid API key"}
+        }
+      }
+    }
+  }
+}
