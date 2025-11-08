@@ -1,0 +1,13 @@
+.supplier-log-area {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    padding: 1rem;
+    max-height: 400px;
+    overflow: auto;
+}
+.supplier-delivery-panel {
+    background: #fefefe;
+    border: 1px solid #dcdcde;
+    padding: 1rem;
+    margin-top: 1rem;
+}

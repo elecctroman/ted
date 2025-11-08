@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "Supplier Integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Manual Sync",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/wp-json/supplier-integration/v1/sync/run",
+          "host": ["{{base_url}}"],
+          "path": ["wp-json", "supplier-integration", "v1", "sync", "run"]
+        }
+      }
+    },
+    {
+      "name": "Inovapin Order Callback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "ApiKey",
+            "value": "{{inovapin_api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deliverID\": \"123\",\n  \"orderDetailID\": \"456\",\n  \"status\": \"completed\",\n  \"deliveryData\": [\"CODE-AAA\", \"CODE-BBB\"]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/wp-json/supplier-integration/v1/inovapin/order-callback",
+          "host": ["{{base_url}}"],
+          "path": ["wp-json", "supplier-integration", "v1", "inovapin", "order-callback"]
+        }
+      }
+    }
+  ]
+}
